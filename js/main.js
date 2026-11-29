@@ -75,6 +75,7 @@
           <a href="index.html#categories">Thể loại</a>
           <a href="servers.html">Máy Chủ Game</a> <!-- NÚT MỚI -->
           <a href="tournaments.html">Giải Đấu</a>
+          <a href="nap-game.html">Nạp Game[BETA]</a>
           <a href="admin.html">Quản trị</a>
         </nav>
         <div class="search-box">
