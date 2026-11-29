@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nạp Game - Nam Gaming</title>
+  
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Dw7jST9s/2aa9b0ff-4e2b-488c-bb0e-e2fb800cecc8.png" />
+  
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --box-bg: rgba(20, 26, 40, 0.85);
+      --border-color: #2a3449;
+      --text-main: #e2e8f0;
+      --text-muted: #8b9eb7;
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff0055;
+      --neon-green: #00ff88;
+      --neon-yellow: #ffcc00;
+      --font-main: Arial, sans-serif;
+      --font-title: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { 0% { transform: translateY(0); } 100% { transform: translateY(40px); } }
+    
+    body::after {
+      content: ""; position: absolute; width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+      top: -300px; left: -300px; z-index: -1; border-radius: 50%;
+    }
+
+    .logo-corner {
+      position: absolute; top: 25px; left: 25px;
+      display: flex; align-items: center; gap: 12px; z-index: 10;
+    }
+    .logo-corner img {
+      width: 45px; height: 45px; border-radius: 10px;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+    .logo-corner span {
+      font-family: var(--font-title); font-size: 1.4rem; font-weight: bold;
+      color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+    .logo-corner span span { color: var(--neon-cyan); }
+
+    .nap-box {
+      width: 100%; max-width: 900px;
+      background: var(--box-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(0, 240, 255, 0.05);
+      position: relative; z-index: 1;
+    }
+    .nap-box::before {
+      content: ""; position: absolute; top: -1px; left: 10%; width: 80%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      box-shadow: 0 0 15px var(--neon-cyan);
+    }
+
+    .title { text-align: center; margin-bottom: 30px; }
+    .title h1 { 
+      font-family: var(--font-title); font-size: 2.2rem; 
+      color: #fff; margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+    }
+    .title p { color: var(--text-muted); font-size: 1rem; }
+
+    .tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; }
+    .tab-btn {
+      padding: 12px 30px; background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color); color: var(--text-muted);
+      border-radius: 10px; font-family: var(--font-main); font-size: 1rem; font-weight: bold;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .tab-btn:hover { border-color: var(--neon-cyan); color: #fff; }
+    .tab-btn.active {
+      background: rgba(0, 240, 255, 0.1); border-color: var(--neon-cyan);
+      color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+
+    .game-section { display: none; }
+    .game-section.active { display: block; animation: fadeIn 0.4s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .input-group { margin-bottom: 20px; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); transition: 0.3s; }
+    .input-group:focus-within { border-color: var(--neon-pink); box-shadow: 0 0 15px rgba(255, 0, 85, 0.2); }
+    .input-group label { display: block; font-size: 1rem; font-weight: bold; color: var(--neon-cyan); margin-bottom: 10px; }
+    .input-group input {
+      width: 100%; padding: 14px; background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      color: #fff; font-size: 1rem; font-family: var(--font-main); outline: none; transition: 0.3s;
+    }
+    .input-group input:focus { border-color: var(--neon-cyan); }
+
+    .packages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .pkg-card {
+      background: rgba(0,0,0,0.4); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 20px 10px; text-align: center;
+      cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .pkg-card::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: skewX(-25deg); transition: 0.5s;
+    }
+    .pkg-card:hover::before { left: 125%; }
+    .pkg-card:hover { transform: translateY(-3px); border-color: rgba(0, 240, 255, 0.5); box-shadow: 0 5px 15px rgba(0, 240, 255, 0.1); }
+    
+    .pkg-card.selected { border-color: var(--neon-pink); background: rgba(255, 0, 85, 0.1); box-shadow: 0 0 15px rgba(255, 0, 85, 0.3); }
+    .pkg-card.selected h3 { color: #fff; }
+    
+    .pkg-card h3 { font-family: var(--font-main); font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px; }
+    .pkg-card span { font-family: var(--font-main); font-size: 1.1rem; font-weight: bold; color: var(--neon-green); }
+
+    .notice-box {
+      margin-top: 30px; padding: 20px; background: rgba(255, 204, 0, 0.05);
+      border: 1px solid var(--neon-yellow); border-radius: 12px;
+      color: #fff; font-size: 1rem; line-height: 1.6; text-align: center;
+      box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.1); position: relative;
+    }
+    .notice-box strong { color: var(--neon-yellow); }
+    .notice-box .tele-number {
+      display: inline-block; background: rgba(255, 204, 0, 0.2);
+      padding: 2px 8px; border-radius: 5px; font-weight: bold;
+      color: var(--neon-yellow); border: 1px dashed var(--neon-yellow);
+    }
+
+    .submit-btn {
+      display: block; width: 100%; margin-top: 25px; padding: 16px;
+      background: transparent; color: var(--neon-cyan);
+      font-family: var(--font-main); font-size: 1.2rem; font-weight: bold;
+      border: 2px solid var(--neon-cyan); border-radius: 10px;
+      cursor: pointer; transition: 0.3s; text-transform: uppercase;
+    }
+    .submit-btn:hover {
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); text-shadow: 0 0 8px var(--neon-cyan);
+    }
+    .submit-btn:disabled { border-color: #475569; color: #475569; cursor: not-allowed; box-shadow: none; }
+
+    /* === MODAL THANH TOÁN === */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px);
+      z-index: 1000; justify-content: center; align-items: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: var(--box-bg); border: 1px solid var(--neon-cyan);
+      border-radius: 16px; padding: 30px; width: 90%; max-width: 450px;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.2); text-align: center; position: relative;
+    }
+    .modal-content h2 {
+      font-family: var(--font-title); color: #fff;
+      margin-bottom: 20px; font-size: 1.6rem;
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+    
+    .payment-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .pay-option {
+      padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);
+      border-radius: 10px; cursor: pointer; transition: 0.3s;
+      font-weight: bold; font-size: 1.1rem; color: var(--text-main);
+    }
+    .pay-option:hover { border-color: var(--neon-cyan); background: rgba(0, 240, 255, 0.05); }
+    .pay-option.selected { border-color: var(--neon-pink); background: rgba(255, 0, 85, 0.1); color: #fff; }
+
+    .card-input-section {
+      display: none; background: rgba(0,0,0,0.5); padding: 15px;
+      border-radius: 10px; margin-bottom: 15px; text-align: left;
+      border: 1px solid var(--border-color);
+    }
+    .card-input-section.active { display: block; animation: fadeIn 0.3s; }
+    .card-input-section label { color: var(--neon-yellow); font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; display: block; }
+    .card-input-section input {
+      width: 100%; padding: 12px; margin-bottom: 10px; background: #0b0f19;
+      border: 1px solid var(--border-color); border-radius: 6px;
+      color: #fff; font-family: var(--font-main); outline: none;
+    }
+    .card-input-section input:focus { border-color: var(--neon-yellow); }
+
+    .btn-show-qr {
+      display: none; width: 100%; padding: 14px; margin-bottom: 15px;
+      background: rgba(255, 0, 85, 0.1); color: var(--neon-pink);
+      border: 1px solid var(--neon-pink); border-radius: 8px;
+      font-weight: bold; cursor: pointer; font-size: 1rem; transition: 0.3s;
+    }
+    .btn-show-qr:hover { background: rgba(255, 0, 85, 0.2); box-shadow: 0 0 15px rgba(255, 0, 85, 0.3); }
+    .btn-show-qr.active { display: block; animation: fadeIn 0.3s; }
+
+    .modal-close {
+      position: absolute; top: 15px; right: 15px; background: none; border: none;
+      color: var(--text-muted); font-size: 1.5rem; cursor: pointer; transition: 0.2s;
+    }
+    .modal-close:hover { color: var(--neon-pink); transform: scale(1.1); }
+
+    /* === POPUP ẢNH QR === */
+    .qr-modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px);
+      z-index: 2000; justify-content: center; align-items: center;
+    }
+    .qr-modal-overlay.active { display: flex; }
+    
+    .qr-modal-content {
+      position: relative; text-align: center; max-width: 95vw; max-height: 95vh;
+      animation: zoomIn 0.3s ease;
+    }
+    @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    
+    .qr-modal-content h3 {
+      color: var(--neon-cyan); margin-bottom: 10px;
+      font-family: var(--font-title); font-size: 1.5rem;
+    }
+    .qr-modal-content a {
+      display: block;
+      cursor: zoom-in;
+    }
+    .qr-modal-content img {
+      width: 100%; max-width: 400px; height: auto;
+      border-radius: 12px; border: 3px solid var(--neon-cyan);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4); background: #fff; padding: 5px;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .qr-modal-content .qr-hint {
+      margin-top: 10px; color: var(--neon-yellow); font-size: 0.95rem; font-weight: bold;
+    }
+    .qr-modal-content p {
+      margin-top: 15px; color: #fff; font-size: 1.1rem; font-weight: bold;
+      background: rgba(0,0,0,0.8); padding: 10px; border-radius: 8px;
+    }
+    
+    .btn-close-qr {
+      margin-top: 20px; padding: 10px 30px; background: #2a3449;
+      color: #fff; border: 1px solid #475569; border-radius: 8px;
+      font-family: var(--font-main); font-weight: bold; cursor: pointer; font-size: 1rem;
+    }
+    .btn-close-qr:hover { background: #475569; }
+
+    @media (max-width: 768px) {
+      .nap-box { padding: 20px; }
+      .tabs { flex-wrap: wrap; }
+      .tab-btn { flex: 1; padding: 10px; font-size: 0.9rem; }
+      .logo-corner { position: relative; top: 0; left: 0; margin-bottom: 20px; justify-content: center; }
+      body { flex-direction: column; }
+      .title h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-corner">
+    <img src="https://i.postimg.cc/Dw7jST9s/2aa9b0ff-4e2b-488c-bb0e-e2fb800cecc8.png" alt="Logo">
+    <span>Nam <span>Gaming</span></span>
+  </div>
+
+  <main class="nap-box">
+    <div class="title">
+      <h1>Nạp Game Tự Động</h1>
+      <p>Chọn game, nhập thông tin và chọn gói nạp để gửi đơn.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-target="roblox">Roblox</button>
+      <button class="tab-btn" data-target="valorant">Valorant</button>
+      <button class="tab-btn" data-target="fcmobile">FC Mobile</button>
+    </div>
+
+    <!-- 1. ROBLOX -->
+    <div class="game-section active" id="roblox">
+      <div class="input-group">
+        <label>[ UID ROBLOX ]</label>
+        <input type="text" id="roblox-uid" placeholder="Nhập UID tài khoản của bạn...">
+      </div>
+      <div class="packages-grid" id="roblox-grid">
+        <div class="pkg-card" data-name="40 Robux" data-price="14.000"><h3>40 Robux</h3><span>14.000đ</span></div>
+        <div class="pkg-card" data-name="80 Robux" data-price="28.000"><h3>80 Robux</h3><span>28.000đ</span></div>
+        <div class="pkg-card" data-name="500 Robux" data-price="140.000"><h3>500 Robux</h3><span>140.000đ</span></div>
+        <div class="pkg-card" data-name="1000 Robux" data-price="280.000"><h3>1000 Robux</h3><span>280.000đ</span></div>
+        <div class="pkg-card" data-name="2000 Robux" data-price="560.000"><h3>2000 Robux</h3><span>560.000đ</span></div>
+      </div>
+    </div>
+
+    <!-- 2. VALORANT -->
+    <div class="game-section" id="valorant">
+      <div class="input-group">
+        <label>[ NAME#TAG VALORANT ]</label>
+        <input type="text" id="valorant-tag" placeholder="Ví dụ: TenBan#VN1">
+      </div>
+      <div class="packages-grid" id="valorant-grid">
+        <div class="pkg-card" data-name="52 VP" data-price="10.000"><h3>52 VP</h3><span>10.000đ</span></div>
+        <div class="pkg-card" data-name="110 VP" data-price="20.000"><h3>110 VP</h3><span>20.000đ</span></div>
+        <div class="pkg-card" data-name="275 VP" data-price="50.000"><h3>275 VP</h3><span>50.000đ</span></div>
+        <div class="pkg-card" data-name="500 VP" data-price="100.000"><h3>500 VP</h3><span>100.000đ</span></div>
+        <div class="pkg-card" data-name="1000 VP" data-price="200.000"><h3>1000 VP</h3><span>200.000đ</span></div>
+        <div class="pkg-card" data-name="2750 VP" data-price="500.000"><h3>2750 VP</h3><span>500.000đ</span></div>
+        <div class="pkg-card" data-name="5500 VP" data-price="1.000.000"><h3>5500 VP</h3><span>1.000.000đ</span></div>
+        <div class="pkg-card" data-name="11000 VP" data-price="2.000.000"><h3>11000 VP</h3><span>2.000.000đ</span></div>
+      </div>
+    </div>
+
+    <!-- 3. FC MOBILE -->
+    <div class="game-section" id="fcmobile">
+      <div class="input-group">
+        <label>[ UID FC MOBILE ]</label>
+        <input type="text" id="fc-uid" placeholder="Nhập UID FC Mobile...">
+      </div>
+      
+      <div class="packages-grid" id="fc-grid">
+        <div class="pkg-card" data-name="10 FC" data-price="5.000"><h3>10 FC</h3><span>5.000đ</span></div>
+        <div class="pkg-card" data-name="20 FC" data-price="10.000"><h3>20 FC</h3><span>10.000đ</span></div>
+        <div class="pkg-card" data-name="40 FC" data-price="20.000"><h3>40 FC</h3><span>20.000đ</span></div>
+        <div class="pkg-card" data-name="102 FC" data-price="50.000"><h3>102 FC</h3><span>50.000đ</span></div>
+        <div class="pkg-card" data-name="204 FC" data-price="100.000"><h3>204 FC</h3><span>100.000đ</span></div>
+        <div class="pkg-card" data-name="408 FC" data-price="200.000"><h3>408 FC</h3><span>200.000đ</span></div>
+        <div class="pkg-card" data-name="1020 FC" data-price="500.000"><h3>1020 FC</h3><span>500.000đ</span></div>
+        <div class="pkg-card" data-name="2090 FC" data-price="1.000.000"><h3>2090 FC</h3><span>1.000.000đ</span></div>
+        <div class="pkg-card" data-name="4180 FC" data-price="2.000.000"><h3>4180 FC</h3><span>2.000.000đ</span></div>
+      </div>
+
+      <div class="input-group" style="margin-top: 15px; border-color: rgba(255, 0, 85, 0.4);">
+        <label style="color: var(--neon-pink);">[ GÓI KHÁC / YÊU CẦU ĐẶC BIỆT ]</label>
+        <input type="text" id="fc-custom" placeholder="Nhập tên gói bạn muốn (Ví dụ: Gói sự kiện 100k...)">
+      </div>
+    </div>
+
+    <div class="notice-box">
+      ⚠️ <strong>LƯU Ý QUAN TRỌNG:</strong> Bạn sẽ phải đợi hơi lâu vì đây là nạp thủ công.<br>
+      Nếu bạn đã thanh toán qua QR, hãy gửi lại STK cho Telegram 
+      <span class="tele-number">0346056864</span> để Admin trả lại tiền.
+    </div>
+
+    <button class="submit-btn" id="btn-submit">Tiến Hành Gửi Đơn</button>
+  </main>
+
+  <!-- MODAL THANH TOÁN -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2>Chọn Phương Thức Thanh Toán</h2>
+      
+      <div class="payment-options">
+        <div class="pay-option" data-method="Zingcard">💳 Zingcard</div>
+        <div class="pay-option" data-method="Garena card">🎮 Garena Card</div>
+        <div class="pay-option" data-method="STK MOMO">📱 STK MOMO</div>
+      </div>
+
+      <div class="card-input-section" id="card-input-section">
+        <label>Mã thẻ (Code):</label>
+        <input type="text" id="card-code" placeholder="Nhập mã thẻ...">
+        <label>Số seri (Serial):</label>
+        <input type="text" id="card-serial" placeholder="Nhập số seri...">
+        <p style="color: #8b9eb7; font-size: 0.85rem; font-style: italic;">* Vui lòng nhập đúng để Admin kiểm tra.</p>
+      </div>
+
+      <button class="btn-show-qr" id="btn-show-qr">📸 Bấm Để Xem Mã QR</button>
+
+      <button class="submit-btn" id="btn-confirm-payment" style="margin-top: 15px;">Xác Nhận & Gửi Đơn</button>
+    </div>
+  </div>
+
+  <!-- POPUP ẢNH QR TO (ĐÃ CẬP NHẬT LINK MỚI) -->
+  <div class="qr-modal-overlay" id="qr-modal">
+    <div class="qr-modal-content">
+      <h3>Quét Mã QR Thanh Toán</h3>
+      <!-- Đã thay link ảnh mới của bạn vào đây -->
+      <a href="https://i.ibb.co/395y3vGg/40325844-download.jpg" target="_blank" title="Bấm để mở ảnh gốc sắc nét">
+        <img src="https://i.ibb.co/395y3vGg/40325844-download.jpg" alt="MOMO QR">
+      </a>
+      <p class="qr-hint">💡 Bấm vào ảnh để mở tab mới / lưu về máy (nét 100%)</p>
+      <p>Nội dung CK: <strong id="qr-transfer-content">[Tên Game] - [UID]</strong></p>
+      
+      <button class="btn-close-qr" onclick="document.getElementById('qr-modal').classList.remove('active')">Đóng Lại</button>
+    </div>
+  </div>
+
+  <!-- SCRIPT XỬ LÝ -->
+  <script>
+    let currentGame = 'roblox';
+    let selectedPackage = null;
+    let selectedPaymentMethod = null;
+    let webhookUrl = ""; 
+
+    // 1. TỰ ĐỘNG TẢI LINK WEBHOOK TỪ FILE webhook.json
+    async function loadWebhookConfig() {
+      try {
+        const response = await fetch('webhook.json');
+        if (!response.ok) throw new Error("Không tìm thấy file webhook.json");
+        const config = await response.json();
+        webhookUrl = config.discord_webhook_url;
+      } catch (error) {
+        console.error("Lỗi tải webhook:", error);
+      }
+    }
+    loadWebhookConfig();
+
+    // 2. CHUYỂN TAB
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const target = this.dataset.target;
+        currentGame = target;
+        document.querySelectorAll('.game-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+        selectedPackage = null;
+      });
+    });
+
+    // 3. CHỌN GÓI NẠP
+    document.querySelectorAll('.pkg-card').forEach(card => {
+      card.addEventListener('click', function() {
+        document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedPackage = { name: this.dataset.name, price: this.dataset.price };
+        if (currentGame === 'fcmobile') document.getElementById('fc-custom').value = '';
+      });
+    });
+
+    // 4. MỞ MODAL THANH TOÁN
+    document.getElementById('btn-submit').addEventListener('click', function() {
+      let inputId = currentGame === 'roblox' ? 'roblox-uid' : (currentGame === 'valorant' ? 'valorant-tag' : 'fc-uid');
+      let accountInfo = document.getElementById(inputId).value.trim();
+      
+      let isCustom = false;
+      if (currentGame === 'fcmobile') {
+        const customInput = document.getElementById('fc-custom').value.trim();
+        if (customInput) isCustom = true;
+      }
+
+      if (!accountInfo) { alert('Vui lòng nhập UID hoặc Name#Tag!'); return; }
+      if (!selectedPackage && !isCustom) { alert('Vui lòng chọn một gói nạp!'); return; }
+
+      document.getElementById('payment-modal').classList.add('active');
+    });
+
+    // 5. ĐÓNG MODAL
+    document.getElementById('modal-close').addEventListener('click', function() {
+      document.getElementById('payment-modal').classList.remove('active');
+      selectedPaymentMethod = null;
+      document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+      document.getElementById('card-input-section').classList.remove('active');
+      document.getElementById('btn-show-qr').classList.remove('active');
+    });
+
+    // 6. CHỌN PHƯƠNG THỨC THANH TOÁN
+    document.querySelectorAll('.pay-option').forEach(opt => {
+      opt.addEventListener('click', function() {
+        document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedPaymentMethod = this.dataset.method;
+
+        const cardInputSection = document.getElementById('card-input-section');
+        const btnShowQR = document.getElementById('btn-show-qr');
+
+        if (selectedPaymentMethod === 'Zingcard' || selectedPaymentMethod === 'Garena card') {
+          cardInputSection.classList.add('active');
+          btnShowQR.classList.remove('active');
+        } 
+        else if (selectedPaymentMethod === 'STK MOMO') {
+          cardInputSection.classList.remove('active');
+          btnShowQR.classList.add('active');
+          
+          let inputId = currentGame === 'roblox' ? 'roblox-uid' : (currentGame === 'valorant' ? 'valorant-tag' : 'fc-uid');
+          let accountInfo = document.getElementById(inputId).value.trim();
+          let gameName = currentGame === 'roblox' ? 'Roblox' : (currentGame === 'valorant' ? 'Valorant' : 'FC Mobile');
+          document.getElementById('qr-transfer-content').innerText = `${gameName} - ${accountInfo}`;
+        }
+      });
+    });
+
+    // 7. MỞ POPUP QR
+    document.getElementById('btn-show-qr').addEventListener('click', function() {
+       document.getElementById('qr-modal').classList.add('active');
+    });
+
+    // 8. ĐÓNG POPUP QR (Click ra ngoài vùng đen)
+    document.getElementById('qr-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('active');
+      }
+    });
+
+    // 9. GỬI ĐƠN HÀNG
+    document.getElementById('btn-confirm-payment').addEventListener('click', async function() {
+      if (!selectedPaymentMethod) {
+        alert('Vui lòng chọn phương thức thanh toán!');
+        return;
+      }
+
+      if (!webhookUrl) {
+        alert('Lỗi: Không tìm thấy link Webhook. Vui lòng kiểm tra lại file webhook.json!');
+        return;
+      }
+
+      let cardCode = "";
+      let cardSerial = "";
+      if (selectedPaymentMethod === 'Zingcard' || selectedPaymentMethod === 'Garena card') {
+        cardCode = document.getElementById('card-code').value.trim();
+        cardSerial = document.getElementById('card-serial').value.trim();
+
+        if (!cardCode || !cardSerial) {
+          alert('Vui lòng nhập đầy đủ Mã thẻ và Số seri!');
+          return;
+        }
+      }
+
+      let inputId = currentGame === 'roblox' ? 'roblox-uid' : (currentGame === 'valorant' ? 'valorant-tag' : 'fc-uid');
+      let accountInfo = document.getElementById(inputId).value.trim();
+
+      let finalPkgName = "";
+      let finalPkgPrice = "";
+      let isCustom = false;
+
+      if (currentGame === 'fcmobile') {
+        const customInput = document.getElementById('fc-custom').value.trim();
+        if (customInput) {
+          finalPkgName = `YÊU CẦU KHÁC: ${customInput}`;
+          finalPkgPrice = "Thỏa thuận";
+          isCustom = true;
+        }
+      }
+
+      if (!isCustom) {
+        finalPkgName = selectedPackage.name;
+        finalPkgPrice = `${selectedPackage.price} VNĐ`;
+      }
+
+      const btn = this;
+      btn.innerText = 'ĐANG XỬ LÝ...';
+      btn.disabled = true;
+
+      try {
+        let fields = [
+          { name: "🎮 Game", value: currentGame.toUpperCase(), inline: true },
+          { name: "👤 Tài khoản", value: `\`${accountInfo}\``, inline: true },
+          { name: "📦 Gói", value: finalPkgName, inline: false },
+          { name: "💰 Số tiền", value: finalPkgPrice, inline: false },
+          { name: "💳 Thanh toán", value: selectedPaymentMethod, inline: false }
+        ];
+
+        if (selectedPaymentMethod === 'Zingcard' || selectedPaymentMethod === 'Garena card') {
+          fields.push({ name: "🔑 Mã Thẻ", value: `\`${cardCode}\``, inline: false });
+          fields.push({ name: "🔢 Số Seri", value: `\`${cardSerial}\``, inline: false });
+        }
+
+        const payload = {
+          username: "Nam Gaming - Nạp Game",
+          embeds: [{
+            title: "🔔 CÓ ĐƠN NẠP MỚI",
+            color: 3447003,
+            fields: fields,
+            footer: { text: `Thời gian: ${new Date().toLocaleString('vi-VN')}` }
+          }]
+        };
+
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error("Lỗi gửi Discord");
+        
+        alert('✅ Đã gửi đơn nạp thành công! Vui lòng chờ Admin xử lý.');
+        
+        // Reset Form
+        document.getElementById(inputId).value = '';
+        if (currentGame === 'fcmobile') document.getElementById('fc-custom').value = '';
+        document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+        selectedPackage = null;
+        selectedPaymentMethod = null;
+        document.getElementById('payment-modal').classList.remove('active');
+        document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+        document.getElementById('card-input-section').classList.remove('active');
+        document.getElementById('btn-show-qr').classList.remove('active');
+        document.getElementById('card-code').value = '';
+        document.getElementById('card-serial').value = '';
+
+      } catch (error) {
+        console.error('Lỗi:', error);
+        alert('❌ Có lỗi xảy ra khi gửi đơn.');
+      } finally {
+        btn.innerText = 'Xác Nhận & Gửi Đơn';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
