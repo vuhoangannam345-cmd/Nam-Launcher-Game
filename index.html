@@ -16,6 +16,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 1. CHÈN MÃ THƯ VIỆN ADSENSE VÀO HEAD -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6158292777632858"
+     crossorigin="anonymous"></script>
 </head>
 <body data-page="home">
   
@@ -25,6 +29,21 @@
   <main>
     <section class="hero" id="hero"></section>
     <section class="filters-bar" id="filters-bar"></section>
+
+    <!-- 2. CHÈN KHUNG QUẢNG CÁO ADSENSE VÀO ĐÂY -->
+    <div class="ad-container" style="max-width: 1200px; margin: 20px auto; text-align: center; padding: 0 20px;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-6158292777632858"
+           data-ad-slot="8457237101"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    <!-- KẾT THÚC QUẢNG CÁO -->
+
     <div class="layout">
       <div class="main-col">
         <div class="posts-grid" id="posts-grid"></div>
@@ -125,7 +144,7 @@
         if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
         if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; }
         if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
-        if (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 's' || e.key === 'S' || e.keyCode === 67 || e.keyCode === 83)) { e.preventDefault(); return false; }
+        if (e.ctrlKey && (e.key === 'c' || e.key === 'C' || e.key === 's' || e.keyCode === 67 || e.keyCode === 83)) { e.preventDefault(); return false; }
       });
       document.addEventListener('dragstart', function(e) {
         if (e.target.nodeName.toUpperCase() === "IMG") { e.preventDefault(); }
