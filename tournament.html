@@ -12,6 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
   <link rel="stylesheet" href="css/style.css" />
+
+  <!-- 1. CHÈN MÃ THƯ VIỆN ADSENSE VÀO HEAD -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6158292777632858" crossorigin="anonymous"></script>
 </head>
 <body data-page="tournament"> <!-- QUAN TRỌNG: Phải là "tournament" (không có s) -->
 
@@ -23,7 +26,22 @@
 
   <!-- NỘI DUNG CHÍNH (main.js sẽ đổ dữ liệu vào đây) -->
   <main>
-    <article class="post-detail" id="tournament-detail" style="max-width: 900px; margin: 3rem auto; padding: 0 24px;">
+    
+    <!-- 2. CHÈN KHUNG QUẢNG CÁO ADSENSE VÀO ĐÂY -->
+    <div class="ad-container" style="max-width: 900px; margin: 30px auto 0; text-align: center; padding: 0 24px;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-6158292777632858"
+           data-ad-slot="8457237101"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    <!-- KẾT THÚC QUẢNG CÁO -->
+
+    <article class="post-detail" id="tournament-detail" style="max-width: 900px; margin: 1rem auto 3rem; padding: 0 24px;">
       <p style="text-align: center; color: var(--text-dim); font-style: italic;">[ Đang tải chi tiết giải đấu... ]</p>
     </article>
   </main>
