@@ -1,5 +1,5 @@
 /* ============================================================
-   style.css — CYBERPUNK MATRIX EDITION (Bản đồng bộ toàn diện)
+   style.css — CYBERPUNK MATRIX EDITION (Bản Final Hoàn Chỉnh)
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -10,14 +10,13 @@ html { scroll-behavior: smooth; }
    1. BIẾN HỆ THỐNG & THEME (Sáng/Tối)
    ============================================================ */
 :root {
-  /* DARK MODE (Mặc định) */
   --bg: #050b14;
   --bg-2: #0a1222;
-  --surface: rgba(13, 21, 38, 0.7);
-  --surface-2: rgba(20, 32, 56, 0.8);
-  --primary: #00f0ff; /* Neon Cyan */
-  --primary-2: #0055ff; /* Electric Blue */
-  --accent: #ff0055; /* Neon Pink */
+  --surface: rgba(13, 21, 38, 0.85);
+  --surface-2: rgba(20, 32, 56, 0.95);
+  --primary: #00f0ff; 
+  --primary-2: #0055ff; 
+  --accent: #ff0055; 
   --text: #e2e8f0;
   --text-dim: #8b9eb7;
   --border: rgba(0, 240, 255, 0.2);
@@ -32,11 +31,10 @@ html { scroll-behavior: smooth; }
 }
 
 [data-theme="light"] {
-  /* LIGHT MODE */
   --bg: #f0f4f8;
   --bg-2: #e2e8f0;
   --surface: rgba(255, 255, 255, 0.85);
-  --surface-2: rgba(241, 245, 249, 0.9);
+  --surface-2: rgba(255, 255, 255, 0.95);
   --primary: #0284c7; 
   --primary-2: #0369a1;
   --accent: #e11d48; 
@@ -50,7 +48,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* ============================================================
-   2. BASE STYLES (Cài đặt cơ bản)
+   2. BASE STYLES
    ============================================================ */
 body {
   font-family: "Rajdhani", system-ui, sans-serif;
@@ -71,10 +69,7 @@ body {
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary), var(--primary-2));
-  border-radius: 5px;
-}
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--primary), var(--primary-2)); border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
 img { max-width: 100%; display: block; }
@@ -92,7 +87,7 @@ h1, h2, h3, h4 {
 .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 
 /* ============================================================
-   3. NÚT BẤM (Cyberpunk Buttons)
+   3. NÚT BẤM
    ============================================================ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -101,21 +96,10 @@ h1, h2, h3, h4 {
   position: relative; overflow: hidden; transition: all 0.3s ease;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary-2), var(--primary));
-  color: #fff; box-shadow: 0 0 15px var(--primary);
-}
-.btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 0 25px var(--primary); filter: brightness(1.2);
-}
-.btn-ghost {
-  border: 1px solid var(--primary); background: transparent; color: var(--primary);
-}
-.btn-ghost:hover {
-  background: rgba(0, 240, 255, 0.1);
-  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.3), 0 0 15px rgba(0, 240, 255, 0.3);
-}
+.btn-primary { background: linear-gradient(135deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 0 15px var(--primary); }
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 25px var(--primary); filter: brightness(1.2); }
+.btn-ghost { border: 1px solid var(--primary); background: transparent; color: var(--primary); }
+.btn-ghost:hover { background: rgba(0, 240, 255, 0.1); box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.3), 0 0 15px rgba(0, 240, 255, 0.3); }
 
 /* Nút Sáng/Tối */
 .theme-toggle {
@@ -130,7 +114,7 @@ h1, h2, h3, h4 {
 .theme-toggle:hover { transform: rotate(180deg) scale(1.1); box-shadow: var(--glow-strong); }
 
 /* ============================================================
-   4. HEADER (Kính mờ)
+   4. HEADER (Kính mờ & Responsive Menu)
    ============================================================ */
 .site-header {
   position: sticky; top: 0; z-index: 100;
@@ -167,7 +151,8 @@ h1, h2, h3, h4 {
 .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); background: rgba(0, 240, 255, 0.05); }
 .search-box::before { content: "🔍"; position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); opacity: 0.7; }
 
-.menu-toggle { display: none; font-size: 1.6rem; color: var(--primary); }
+/* Nút 3 gạch mặc định ẩn trên PC */
+.menu-toggle { display: none; font-size: 1.8rem; color: var(--primary); background: none; border: none; cursor: pointer; text-shadow: var(--glow); }
 
 /* ============================================================
    5. HERO BANNER
@@ -197,7 +182,7 @@ h1, h2, h3, h4 {
 .hero-meta .cat { color: var(--primary); font-weight: 700; }
 
 /* ============================================================
-   6. BỘ LỌC & LƯỚI BÀI VIẾT (POST GRID)
+   6. BỘ LỌC & LƯỚI BÀI VIẾT
    ============================================================ */
 .filters-bar { max-width: 1320px; margin: 2rem auto 1rem; padding: 0 24px; display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .cat-filter {
@@ -280,20 +265,8 @@ h1, h2, h3, h4 {
 /* ============================================================
    9. TRANG GIẢI ĐẤU (TOURNAMENTS)
    ============================================================ */
-.tournament-info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  margin-bottom: 0.5rem;
-  color: var(--text-dim);
-}
-.tournament-prize {
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 1rem;
-  text-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
-}
+.tournament-info-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-dim); }
+.tournament-prize { color: var(--accent); font-weight: 800; font-size: 1rem; text-shadow: 0 0 5px rgba(255, 0, 85, 0.4); }
 
 /* ============================================================
    10. FOOTER & FLAG COUNTER
@@ -359,20 +332,54 @@ h1, h2, h3, h4 {
 #ai-chat-send:hover { background: #fff; box-shadow: 0 0 15px var(--primary); }
 
 /* ============================================================
-   12. RESPONSIVE (Mobile & Tablet)
+   12. RESPONSIVE (Mobile & Tablet) - ĐÃ TỐI ƯU MENU
    ============================================================ */
-@media (max-width: 1200px) { .posts-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1200px) { 
+  .posts-grid { grid-template-columns: repeat(3, 1fr); } 
+}
+
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
   .sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  /* Hiển thị nút 3 gạch */
   .menu-toggle { display: block; margin-left: auto; }
+  
+  /* Ẩn thanh tìm kiếm trên mobile để đỡ chật */
   .search-box { display: none; }
-  .header-nav { display: none !important; flex-direction: column; width: 100%; background: var(--surface-2); padding: 1rem; margin-top: 1rem; border-radius: var(--radius); border: 1px solid var(--border); }
-  .header-nav.open { display: flex !important; }
+
+  /* Thiết lập lại Header */
+  .header-inner { position: relative; flex-wrap: wrap; padding: 15px 20px; }
+
+  /* Thanh menu xổ dọc */
+  .header-nav { 
+    display: none !important; 
+    flex-direction: column; 
+    width: 100%; 
+    background: var(--surface-2); 
+    padding: 1.5rem; 
+    margin-top: 15px; 
+    border-radius: var(--radius); 
+    border: 1px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+    text-align: center;
+    gap: 1.2rem;
+  }
+
+  /* Khi có class open (do JS thêm vào) thì hiện menu */
+  .header-nav.open { 
+    display: flex !important; 
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .hero-content { padding: 1.5rem; }
   .hero-card { min-height: 350px; }
   .posts-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -387,6 +394,3 @@ h1, h2, h3, h4 {
   .ai-chat-toggle { right: 70px; width: 50px; height: 50px; }
   .ai-chat-toggle svg { width: 24px; height: 24px; }
 }
-
-/* Fix lỗi menu bị lặp lại do main.js cũ */
-body > a, body > nav, body > div:not([class]) { display: none !important; }
