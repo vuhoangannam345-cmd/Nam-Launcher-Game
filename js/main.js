@@ -73,7 +73,7 @@
         <nav class="header-nav" id="main-nav">
           <a href="index.html">Trang chủ</a>
           <a href="index.html#categories">Thể loại</a>
-          <a href="servers.html">Máy Chủ Game</a> <!-- NÚT MỚI -->
+          <a href="servers.html">Máy Chủ Game</a>
           <a href="tournaments.html">Giải Đấu</a>
           <a href="nap-game.html">Nạp Game[BETA]</a>
           <a href="admin.html">Quản trị</a>
@@ -85,9 +85,16 @@
       </div>
     `;
 
+    // XỬ LÝ BẬT/TẮT MENU TRÊN MOBILE VÀ ĐỔI ICON
     const toggle = document.getElementById("menu-toggle");
     const mainNav = document.getElementById("main-nav");
-    toggle?.addEventListener("click", () => mainNav.classList.toggle("open"));
+    if (toggle && mainNav) {
+      toggle.addEventListener("click", () => {
+        mainNav.classList.toggle("open");
+        // Nếu menu đang mở thì hiện dấu X, đóng thì hiện lại 3 gạch
+        toggle.textContent = mainNav.classList.contains("open") ? "✕" : "☰";
+      });
+    }
 
     const search = document.getElementById("search-input");
     if (search) {
@@ -749,7 +756,7 @@
     const page = document.body.dataset.page;
     if (page === "home") initHome();
     else if (page === "post") initPost();
-    else if (page === "servers") initServers(); // THÊM DÒNG NÀY
+    else if (page === "servers") initServers(); 
     else if (page === "tournaments") initTournaments();
     else if (page === "tournament") initTournamentDetail();
   });
