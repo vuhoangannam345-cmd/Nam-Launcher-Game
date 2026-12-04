@@ -634,5 +634,25 @@
     "featured": false,
     "createdAt": "2026-11-02",
     "updatedAt": "2026-11-02"
+  },
+  {
+    "id": "p_mx977b9dd1q9c4",
+    "title": "(PC) Nam Launcher MC",
+    "slug": "pc-nam-launcher-mc",
+    "excerpt": "Launcher Minecraft Siêu Nhẹ Từ Nam Phantom",
+    "content": "<h2>Giới thiệu Nam Launcher MC</h2>\n<p><strong>Nam Launcher MC</strong> là trình khởi chạy Minecraft thế hệ mới được phát triển bởi <strong>Nam Phantom</strong>. Với lõi xử lý viết hoàn toàn bằng ngôn ngữ lập trình <strong>Rust</strong> kết hợp giao diện <strong>HTML</strong> hiện đại, launcher mang lại tốc độ khởi động tức thì, cực kỳ nhẹ nhàng và tối ưu tài nguyên hệ thống cho cả những dòng máy cấu hình yếu.</p>\n\n<h2>Tính năng nổi bật</h2>\n<ul>\n  <li><strong>Siêu nhẹ & Mạnh mẽ:</strong> Nhờ kiến trúc Rust (không ngốn RAM như các launcher chạy nền Electron hay Java truyền thống), Nam Launcher MC chỉ chiếm dụng mức tài nguyên tối thiểu khi chạy ngầm, nhường toàn bộ hiệu năng CPU/RAM cho game.</li>\n  <li><strong>Giao diện trực quan:</strong> Thiết kế bằng HTML/CSS mượt mà, dễ thao tác, hỗ trợ quản lý nhiều phiên bản Minecraft (Vanilla, Fabric, Forge, OptiFine) chỉ với vài cú nhấp chuột.</li>\n  <li><strong>Tối ưu hóa FPS:</strong> Tích hợp sẵn các tham số JVM Flags tinh chỉnh giúp giảm giật lag, ổn định khung hình khi chơi sinh tồn hoặc PvP.</li>\n  <li><strong>Cập nhật & Cài Mod nhanh chóng:</strong> Dễ dàng cài đặt gói tài nguyên, shader và các mod tối ưu phổ biến trực tiếp ngay trong launcher.</li>\n</ul>\n\n<h2>Thông tin file tải về</h2>\n<ul>\n  <li><strong>Tên phần mềm:</strong> Nam Launcher MC</li>\n  <li><strong>Nền tảng hỗ trợ:</strong> Windows 10 / Windows 11 (64-bit)</li>\n  <li><strong>Dung lượng bộ cài:</strong> ~200 MB (Đã bao gồm gói môi trường đi kèm)</li>\n</ul>\n\n<h2>Hướng dẫn cài đặt (Quan trọng)</h2>\n<p>Để launcher và game hoạt động ổn định, không gặp lỗi thiếu môi trường chạy, bạn vui lòng làm đúng theo các bước sau:</p>\n<ul>\n  <li><strong>Bước 1:</strong> Tải file nén của <strong>Nam Launcher MC</strong> về máy và tiến hành giải nén.</li>\n  <li><strong>Bước 2:</strong> Mở thư mục vừa giải nén, tìm và <strong>cài đặt đầy đủ cả 2 file Java</strong> có sẵn bên trong bộ cài (bao gồm Java 8 cho các phiên bản cũ và Java 17/21 cho các phiên bản Minecraft mới).</li>\n  <li><strong>Bước 3:</strong> Khởi chạy file <strong>Nam Launcher MC</strong>, nhập tên nhân vật, chọn phiên bản muốn chơi và nhấn <strong>Play</strong> để bắt đầu trải nghiệm.</li>\n</ul>\n\n<h3>Lưu ý nhỏ</h3>\n<p>Nếu bạn đã cài sẵn Java từ trước nhưng gặp lỗi không mở được game, hãy gỡ bản cũ hoặc chạy lại 2 file Java đi kèm trong thư mục cài đặt để đảm bảo tương thích tuyệt đối với cấu hình mặc định của launcher.</p>",
+    "thumbnail": "https://raw.githubusercontent.com/vuhoangannam345-cmd/Nam-Launcher-Game/main/assets/uploads/1796401692182-Banner_Ch_o_m_ng_Qu_c_kh_nh_Hi_n___i____v_ng.png",
+    "category": "Nhập vai",
+    "tags": [
+      "minecraft",
+      "launcher",
+      "nam phantom",
+      "minecraft nhe",
+      "tool minecraft"
+    ],
+    "downloadUrl": "https://mega.nz/file/3N9inLhI#4f9kzPyagjzbkemCeKBfsUlA1r3XkoJBdkoqZrOChpY",
+    "featured": false,
+    "createdAt": "2026-12-04",
+    "updatedAt": "2026-12-04"
   }
 ]
