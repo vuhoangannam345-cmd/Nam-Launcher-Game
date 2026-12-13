@@ -674,5 +674,26 @@
     "featured": false,
     "createdAt": "2026-12-13",
     "updatedAt": "2026-12-13"
+  },
+  {
+    "id": "p_mxlyt5nqqkf5jv",
+    "title": "(PC) Minecraft Bedrock Launcher",
+    "slug": "pc-minecraft-bedrock-launcher",
+    "excerpt": "Hướng dẫn tải và sử dụng Bedrock Launcher (by Carjem) bản mới nhất 2026.12.9.41 cho Windows. Công cụ mã nguồn mở miễn phí giúp chuyển đổi linh hoạt giữa mọi phiên bản Minecraft Bedrock, tạo nhiều Profile độc lập và hỗ trợ cài bản Mod/Patch cực dễ.",
+    "content": "<h2>Giới thiệu về Bedrock Launcher (Carjem)</h2>\n<p><strong>Bedrock Launcher</strong> (được phát triển bởi <strong>Carjem</strong> và cộng đồng mã nguồn mở trên GitHub) là trình khởi chạy không chính thức dành riêng cho <strong>Minecraft: Bedrock Edition</strong> trên máy tính Windows 10/11. Công cụ này được thiết kế mô phỏng theo giao diện trực quan của Minecraft Java Launcher, khắc phục hoàn toàn điểm yếu của Microsoft Store là chỉ cho phép cài đặt một phiên bản duy nhất tại một thời điểm.</p>\n<p>Với bản cập nhật <strong>v2026.12.9.41</strong>, Bedrock Launcher hoạt động ổn định hơn, hỗ trợ tải và quản lý nhanh các bản cập nhật mới của dòng Minecraft 1.21+ cũng như các bản Preview/Beta để bạn dễ dàng vào server hoặc test tính năng mới.</p>\n\n<h2>Tính năng nổi bật của Bedrock Launcher</h2>\n<ul>\n  <li><strong>Chuyển đổi mọi phiên bản (Version Switcher):</strong> Cho phép tải xuống, lưu trữ và chuyển đổi qua lại giữa hàng trăm phiên bản Minecraft Bedrock cũ và mới (từ các bản cổ điển đến 1.21.130+) chỉ bằng một cú nhấp chuột.</li>\n  <li><strong>Quản lý nhiều Profile độc lập:</strong> Tách biệt hoàn toàn thư mục lưu trữ (thế giới, resource pack, cấu hình cài đặt) cho từng hồ sơ chơi khác nhau, không lo xung đột dữ liệu khi đổi phiên bản.</li>\n  <li><strong>Hỗ trợ bản chính thức & Preview/Beta:</strong> Dễ dàng trải nghiệm sớm các tính năng thử nghiệm của Mojang song song với bản ổn định để chơi trên các máy chủ cộng đồng.</li>\n  <li><strong>Mã nguồn mở, nhẹ và an toàn:</strong> Dự án công khai mã nguồn trên GitHub, giao diện sạch sẽ, không chứa quảng cáo và tối ưu tài nguyên hệ thống trên Windows.</li>\n  <li><strong>Hỗ trợ Backup dữ liệu nhanh:</strong> Tích hợp sẵn tính năng sao lưu và khôi phục thế giới (Worlds) giúp bảo vệ thành quả xây dựng của bạn trước khi cập nhật game.</li>\n</ul>\n\n<h2>Thông tin file & Yêu cầu cấu hình PC</h2>\n<p>Trước khi tải về và cài đặt, bạn hãy kiểm tra qua thông tin gói cài đặt cùng yêu cầu hệ thống tối thiểu dưới đây:</p>\n<ul>\n  <li><strong>Tên phần mềm:</strong> Bedrock Launcher (Official GitHub Release)</li>\n  <li><strong>Tác giả / Nhà phát triển:</strong> Carjem & BedrockLauncher Contributors</li>\n  <li><strong>Phiên bản cập nhật:</strong> 2026.12.9.41</li>\n  <li><strong>Định dạng tải về:</strong> .ZIP (Giải nén và chạy trực tiếp)</li>\n  <li><strong>Hệ điều hành:</strong> Windows 10 (phiên bản 1809 trở lên) hoặc Windows 11 (64-bit)</li>\n  <li><strong>Yêu cầu phần mềm:</strong> Đã cài đặt <strong>.NET Desktop Runtime</strong> tương thích và dịch vụ <strong>Microsoft Store / Xbox App</strong> hoạt động bình thường trên máy.</li>\n  <li><strong>Cấu hình phần cứng tối thiểu:</strong> CPU Intel Core i3 / AMD Ryzen 3 trở lên, RAM 4GB (khuyên dùng 8GB), trống tối thiểu 2GB ổ cứng để chứa các phiên bản game.</li>\n</ul>\n\n<h2>Hướng dẫn cài đặt & sử dụng nhanh</h2>\n<ul>\n  <li><strong>Bước 1:</strong> Nhấn nút <strong>TẢI GAME</strong> bên dưới để tải tệp nén <code>BedrockLauncher-2026.12.9.41.zip</code> từ GitHub về máy tính.</li>\n  <li><strong>Bước 2:</strong> Chuột phải vào file vừa tải, chọn <strong>Extract All...</strong> (hoặc dùng WinRAR/7-Zip) để giải nén ra một thư mục riêng (ví dụ: <code>C:\\BedrockLauncher</code>).</li>\n  <li><strong>Bước 3:</strong> Mở thư mục vừa giải nén và chạy file <code>BedrockLauncher.exe</code>. Nếu Windows Defender SmartScreen hiện cảnh báo tệp tải từ internet, hãy chọn <strong>More info</strong> → <strong>Run anyway</strong>.</li>\n  <li><strong>Bước 4:</strong> Đăng nhập tài khoản Microsoft sở hữu bản quyền Minecraft Bedrock (hoặc cấu hình gói cài đặt theo hướng dẫn trên màn hình), chọn phiên bản mong muốn ở tab <strong>Installations</strong> và bấm <strong>Play</strong>.</li>\n</ul>\n\n<h2>Tổng kết</h2>\n<p><strong>Bedrock Launcher của Carjem</strong> là công cụ gần như không thể thiếu đối với game thủ chơi Minecraft Bedrock trên PC, đặc biệt là những bạn thường xuyên cần hạ hoặc nâng phiên bản để khớp với bạn bè và các server multiplayer. Giao diện quen thuộc, quản lý file gọn gàng và hoàn toàn miễn phí—tải ngay về máy để trải nghiệm nhé!</p>",
+    "thumbnail": "https://bedrocklauncher.github.io/images/home_tab.png",
+    "category": "Hành động",
+    "tags": [
+      "minecraft bedrock",
+      "bedrock launcher",
+      "carjem",
+      "minecraft pc",
+      "launcher minecraft",
+      "open source"
+    ],
+    "downloadUrl": "https://github.com/BedrockLauncher/BedrockLauncher/releases/download/2026.12.9.41/BedrockLauncher-2026.12.9.41.zip",
+    "featured": false,
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13"
   }
 ]
