@@ -32,8 +32,9 @@
     "version": "All Java",
     "players": "98/200",
     "status": "online",
-    "banner": "https://gemini.google.com/ac9e60dd-ce5d-4453-bf35-2679ef25cc1b",
+    "banner": "blob:https://gemini.google.com/ac9e60dd-ce5d-4453-bf35-2679ef25cc1b",
     "joinUrl": "https://discord.gg/eEyGQfhdcD",
-    "createdAt": "2026-12-14T14:41:26.637Z"
+    "createdAt": "2026-12-14T14:41:26.637Z",
+    "updatedAt": "2026-12-14T14:41:48.364Z"
   }
 ]
