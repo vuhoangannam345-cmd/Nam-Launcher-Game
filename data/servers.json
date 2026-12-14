@@ -23,5 +23,17 @@
     "banner": "https://i.ytimg.com/vi/7LIbwB_IQ74/maxresdefault.jpg",
     "joinUrl": "https://kingmc.vn/",
     "createdAt": "2026-11-05T14:33:44.124Z"
+  },
+  {
+    "id": "sv_1797259286637",
+    "name": "Nam MC VN",
+    "game": "Minecraft",
+    "ip": "26.23.188.12",
+    "version": "All Java",
+    "players": "98/200",
+    "status": "online",
+    "banner": "https://gemini.google.com/ac9e60dd-ce5d-4453-bf35-2679ef25cc1b",
+    "joinUrl": "https://discord.gg/eEyGQfhdcD",
+    "createdAt": "2026-12-14T14:41:26.637Z"
   }
 ]
